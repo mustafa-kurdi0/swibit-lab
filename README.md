@@ -10,11 +10,45 @@ Status: Week 3. The API does not exist yet.
 ## Requirements
 
 - Git
-- Python 3 (the exact version is added in Week 3)
+- Python 3.12
 
 ## Setup
 
-Not added yet. Each setup step will be one command, followed by the result the reader should see.
+Each step is one command, followed by the result you should see.
+The commands are for Windows PowerShell.
+
+1. Check the Python version.
+
+   ```powershell
+   python --version
+   ```
+
+   You should see `Python 3.12.x`.
+
+2. Create a virtual environment in the `.venv` folder.
+
+   ```powershell
+   python -m venv .venv
+   ```
+
+   You should see no output. A `.venv` folder appears.
+
+3. Activate the virtual environment.
+
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+   You should see `(.venv)` at the start of the prompt.
+   On macOS or Linux, run `source .venv/bin/activate` instead.
+
+4. Install FastAPI and uvicorn.
+
+   ```powershell
+   python -m pip install fastapi uvicorn
+   ```
+
+   You should see `Successfully installed` followed by a list that includes `fastapi` and `uvicorn`.
 
 ## Run
 
