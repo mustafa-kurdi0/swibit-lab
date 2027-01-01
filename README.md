@@ -5,7 +5,7 @@
 swibit-lab is a task manager.
 A user creates, lists, updates and deletes tasks through an HTTP API.
 The planned stack is FastAPI, PostgreSQL, JWT, Docker, Redis, pytest, Alembic and GitHub Actions.
-Status: Week 3. The API does not exist yet.
+Status: Week 3. `GET /health` works. The rest of the API does not exist yet.
 
 ## Requirements
 
@@ -42,17 +42,44 @@ The commands are for Windows PowerShell.
    You should see `(.venv)` at the start of the prompt.
    On macOS or Linux, run `source .venv/bin/activate` instead.
 
-4. Install FastAPI and uvicorn.
+4. Install the dependencies.
 
    ```powershell
-   python -m pip install fastapi uvicorn
+   python -m pip install -r backend/requirements.txt
    ```
 
    You should see `Successfully installed` followed by a list that includes `fastapi` and `uvicorn`.
 
 ## Run
 
-Not added yet. This section is added when the first endpoint `GET /health` exists.
+Run these commands in the terminal where the virtual environment is active.
+If the prompt does not start with `(.venv)`, repeat Setup step 3 first.
+
+1. Go to the backend folder.
+
+   ```powershell
+   cd backend
+   ```
+
+   The prompt path now ends with `backend`.
+
+2. Start the server.
+
+   ```powershell
+   python -m uvicorn app.main:app --reload
+   ```
+
+   You should see `Uvicorn running on http://127.0.0.1:8000`.
+
+3. Open `http://127.0.0.1:8000/health` in a browser.
+   You should see `{"status":"ok"}`.
+   Open `http://127.0.0.1:8000/docs` to see the interactive docs.
+
+Press `Ctrl+C` to stop the server.
+
+If you see `No module named pip` or `No module named uvicorn`, the virtual environment is not active.
+The `python` command then points to another Python installation.
+Activate the environment again (Setup step 3) and repeat the command.
 
 ## Tests
 
